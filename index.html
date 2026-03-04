@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Solicitud de Cotización | Ciberseguridad</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#0b0f14;
+color:white;
+margin:0;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:#111821;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+h1{
+color:#35ff9a;
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-size:14px;
+color:#9fb0bf;
+}
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+border-radius:6px;
+border:1px solid #333;
+background:#0c1116;
+color:white;
+}
+
+textarea{
+height:100px;
+}
+
+button{
+margin-top:25px;
+padding:12px;
+background:#35ff9a;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#1fe589;
+}
+
+.section{
+margin-top:30px;
+border-top:1px solid #222;
+padding-top:20px;
+}
+
+.checkbox-group{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+margin-top:10px;
+}
+
+.checkbox-group label{
+display:flex;
+gap:6px;
+align-items:center;
+font-size:13px;
+}
+
+.footer{
+margin-top:25px;
+font-size:12px;
+color:#6c7a89;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Solicitud de Cotización de Ciberseguridad</h1>
+
+<p>Complete este formulario para recibir una cotización basada en su infraestructura tecnológica.</p>
+
+<form id="formCotizacion">
+
+<label>Empresa</label>
+<input type="text" id="empresa" required>
+
+<label>Nombre de contacto</label>
+<input type="text" id="contacto" required>
+
+<label>Correo electrónico</label>
+<input type="email" id="correo" required>
+
+<label>Teléfono</label>
+<input type="text" id="telefono">
+
+<div class="section">
+
+<h3>Infraestructura</h3>
+
+<label>Computadoras / Laptops</label>
+<input type="number" id="computadoras" value="0">
+
+<label>Servidores</label>
+<input type="number" id="servidores" value="0">
+
+<label>Equipos de red (firewall, switches, routers)</label>
+<input type="number" id="red" value="0">
+
+<label>Aplicaciones críticas</label>
+<input type="number" id="apps" value="0">
+
+</div>
+
+<div class="section">
+
+<h3>Tecnologías utilizadas</h3>
+
+<div class="checkbox-group">
+
+<label><input type="checkbox" value="Active Directory">Active Directory</label>
+<label><input type="checkbox" value="Microsoft 365">Microsoft 365</label>
+<label><input type="checkbox" value="Azure">Azure</label>
+<label><input type="checkbox" value="AWS">AWS</label>
+<label><input type="checkbox" value="VMware">VMware</label>
+<label><input type="checkbox" value="Proxmox">Proxmox</label>
+<label><input type="checkbox" value="Linux">Linux</label>
+<label><input type="checkbox" value="Windows Server">Windows Server</label>
+<label><input type="checkbox" value="Fortinet">Fortinet</label>
+<label><input type="checkbox" value="Cisco">Cisco</label>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h3>Servicio requerido</h3>
+
+<select id="servicio">
+<option>Escaneo de vulnerabilidades</option>
+<option>Gestión continua de vulnerabilidades</option>
+<option>Remediación de vulnerabilidades</option>
+<option>Auditoría de seguridad</option>
+<option>CISO externo</option>
+</select>
+
+<label>Urgencia</label>
+<select id="urgencia">
+<option>Normal</option>
+<option>Alta</option>
+<option>Crítica</option>
+</select>
+
+<label>Notas adicionales</label>
+<textarea id="notas"></textarea>
+
+</div>
+
+<button type="button" onclick="enviarWhatsApp()">Enviar solicitud por WhatsApp</button>
+
+</form>
+
+<div class="footer">
+Formulario de evaluación inicial de infraestructura tecnológica.
+</div>
+
+</div>
+
+<script>
+
+function enviarWhatsApp(){
+
+const empresa=document.getElementById("empresa").value;
+const contacto=document.getElementById("contacto").value;
+const correo=document.getElementById("correo").value;
+const telefono=document.getElementById("telefono").value;
+
+const computadoras=document.getElementById("computadoras").value;
+const servidores=document.getElementById("servidores").value;
+const red=document.getElementById("red").value;
+const apps=document.getElementById("apps").value;
+
+const servicio=document.getElementById("servicio").value;
+const urgencia=document.getElementById("urgencia").value;
+const notas=document.getElementById("notas").value;
+
+let tecnologias=[];
+
+document.querySelectorAll('input[type=checkbox]:checked').forEach(el=>{
+tecnologias.push(el.value);
+});
+
+const mensaje=
+`🛡️ SOLICITUD DE COTIZACIÓN
+
+Empresa: ${empresa}
+Contacto: ${contacto}
+Correo: ${correo}
+Teléfono: ${telefono}
+
+Infraestructura
+
+Computadoras: ${computadoras}
+Servidores: ${servidores}
+Equipos de red: ${red}
+Aplicaciones críticas: ${apps}
+
+Tecnologías
+${tecnologias.join(", ")}
+
+Servicio solicitado
+${servicio}
+
+Urgencia
+${urgencia}
+
+Notas
+${notas}
+`;
+
+const numero="50762982064";
+
+const url="https://wa.me/"+numero+"?text="+encodeURIComponent(mensaje);
+
+window.open(url,"_blank");
+
+}
+
+</script>
+
+</body>
+</html>
